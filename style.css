@@ -1,0 +1,72 @@
+body{
+  margin: 0;
+  height: 100vh;
+  background-color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: sans-serif;
+}
+
+.social-container{
+  display: flex;
+  gap: 30px;
+}
+
+.social-icon{
+  position: relative;
+  width: 60px;
+  height: 60px;
+  background-color: #fff;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+  transition: transform 0.3s, box-shadow 0.3s ;
+}
+
+.social-icon:hover{
+  transform: translateY(-5px);
+  box-shadow: 0 12px 20px rgba(0,0,0,0.35);
+}
+
+.tooltip{
+  position: absolute;
+  bottom: 70px;
+  left: 50%;
+  transform: translateX(-50%) scale(0);
+  background-color: #000;
+  color: #fff;
+  padding: 8px 14px;
+  font-size: 15px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  border-radius: 6px;
+  white-space: nowrap;
+  transition: transform 0.3s cubic-bezier(0.68,-0.55,0.27,1.55), opacity 0.3s;
+}
+
+.tooltip::after{
+  content: '';
+  position: absolute;
+  top : 100%;
+  left: 50%;
+  margin-left: -6px;
+  border-width: 6px;
+  border-style: solid;
+  border-color: #000 transparent transparent transparent;
+}
+
+.social-icon:hover .tooltip{
+  transform: translateX(-50%) scale(1);
+  opacity: 1;
+}
+
+.social-icon i{
+  font-size: 28px;
+  color: #000;
+}
+
